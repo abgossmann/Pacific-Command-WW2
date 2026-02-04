@@ -1,0 +1,473 @@
+/* --- RESET & BASICS --- */
+:root {
+    --bg-dark: #1a1a1a;
+    --paper-base: #f0e6d2;
+    --paper-shadow: #e6dec1;
+    --olive-drab: #4a5d23;
+    --olive-dark: #2f3b16;
+    --ink-black: #1a1a1a;
+    --ink-dim: #4a4a4a;
+    --alert-red: #7f1d1d;
+    --wound-amber: #b45309;
+    --font-typewriter: 'Courier Prime', monospace;
+    --font-header: 'Special Elite', cursive;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--ink-black);
+    font-family: var(--font-typewriter);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* --- SCROLLBARS --- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--paper-shadow);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--olive-drab);
+    border: 1px solid var(--olive-dark);
+}
+
+/* --- LAYOUT --- */
+.app-container {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-folder {
+    width: 100%;
+    max-width: 1200px;
+    height: 90vh;
+    background-color: var(--paper-base);
+    border: 4px solid var(--olive-dark);
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+/* Paper Texture */
+.texture-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.4;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 1px, #e6dec1 1px, #e6dec1 2px);
+    z-index: 1;
+}
+
+/* --- LEFT PANEL: THEATER --- */
+.theater-panel {
+    width: 66%;
+    height: 100%;
+    border-right: 4px double var(--olive-dark);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+}
+
+.stamp-top-secret {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    border: 4px solid rgba(127, 29, 29, 0.4);
+    color: rgba(127, 29, 29, 0.4);
+    font-family: var(--font-header);
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 5px 15px;
+    transform: rotate(-6deg);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.scene-container {
+    height: 40%;
+    width: 100%;
+    background-color: #333;
+    position: relative;
+    border-bottom: 4px double var(--olive-dark);
+    overflow: hidden;
+}
+
+.scene-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.3) grayscale(0.2) contrast(1.2);
+    opacity: 0.9;
+}
+
+.vignette {
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.location-tag {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(26, 26, 26, 0.85);
+    color: var(--paper-base);
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(240, 230, 210, 0.3);
+    z-index: 6;
+}
+
+.narrative-log {
+    flex-grow: 1;
+    padding: 30px;
+    overflow-y: auto;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-black);
+}
+
+.log-entry {
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+
+.log-entry.latest {
+    font-weight: bold;
+    opacity: 1;
+}
+
+.cursor-blink {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background-color: var(--ink-black);
+    margin-right: 8px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.controls-area {
+    padding: 20px;
+    background-color: var(--paper-shadow);
+    border-top: 2px solid #a89f81;
+}
+
+.controls-header {
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--olive-drab);
+    margin-bottom: 15px;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.tactical-btn {
+    background-color: var(--paper-base);
+    border: 2px solid var(--ink-dim);
+    padding: 12px;
+    font-family: var(--font-typewriter);
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px 0px rgba(0,0,0,0.8);
+    transition: all 0.1s;
+}
+
+.tactical-btn:hover {
+    background-color: var(--olive-drab);
+    color: var(--paper-base);
+    border-color: var(--olive-dark);
+}
+
+.tactical-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+/* --- RIGHT PANEL: ROSTER --- */
+.roster-panel {
+    width: 34%;
+    height: 100%;
+    background-color: var(--paper-shadow);
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+}
+
+.roster-header {
+    background-color: var(--olive-dark);
+    color: var(--paper-base);
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.roster-header h2 {
+    font-family: var(--font-header);
+    letter-spacing: 2px;
+    font-size: 1.2rem;
+    border-bottom: 1px solid rgba(240, 230, 210, 0.2);
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+}
+
+.roster-sub {
+    font-size: 0.7rem;
+    display: flex;
+    justify-content: space-between;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.roster-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+
+/* --- SQUAD CARD --- */
+.squad-card {
+    position: relative;
+    padding: 15px;
+    border-bottom: 2px solid #ccc;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    cursor: help;
+    transition: background-color 0.2s;
+}
+
+.squad-card:hover {
+    background-color: rgba(74, 93, 35, 0.1);
+}
+
+.squad-card.status-healthy { border-left: 4px solid var(--olive-drab); }
+.squad-card.status-wounded { border-left: 4px solid var(--wound-amber); background-color: rgba(180, 83, 9, 0.1); }
+.squad-card.status-dead { border-left: 4px solid var(--alert-red); background-color: rgba(127, 29, 29, 0.1); }
+
+.mugshot-container {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.mugshot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid #444;
+    filter: sepia(0.5) contrast(1.2);
+}
+
+.badge {
+    position: absolute;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 1px 3px;
+    border: 1px solid white;
+}
+
+.badge-wnd { background: var(--alert-red); color: white; top: -4px; right: -4px; }
+.badge-kia { 
+    background: rgba(255, 230, 230, 0.9); 
+    color: var(--alert-red); 
+    border: 2px solid var(--alert-red); 
+    top: 50%; left: 50%; 
+    transform: translate(-50%, -50%) rotate(-15deg); 
+    white-space: nowrap;
+}
+
+.card-info {
+    flex-grow: 1;
+}
+
+.soldier-name {
+    font-family: var(--font-header);
+    font-size: 1rem;
+    line-height: 1.1;
+    color: #111;
+}
+
+.soldier-rank {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.health-bar-container {
+    width: 100%;
+    height: 6px;
+    background: #ccc;
+    border: 1px solid #999;
+}
+
+.health-bar-fill {
+    height: 100%;
+    background-color: var(--olive-drab);
+}
+.health-bar-fill.wounded { background-color: var(--wound-amber); width: 50%; }
+.health-bar-fill.dead { width: 0%; }
+
+/* --- TOOLTIP (DOSSIER) --- */
+.dossier-tooltip {
+    position: absolute;
+    right: 100%; /* Push to left of card */
+    top: 0;
+    width: 280px;
+    background-color: #fcf5e5;
+    border: 2px solid #222;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+    padding: 15px;
+    margin-right: 10px;
+    
+    /* Hiding mechanism */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.squad-card:hover .dossier-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dossier-title {
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid #333;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.dossier-section-title {
+    font-weight: bold;
+    color: #666;
+    font-size: 0.7rem;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.dossier-bio {
+    font-size: 0.75rem;
+    font-style: italic;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    text-align: center;
+}
+
+.stat-box {
+    border: 1px solid #999;
+    background: #e5e5e5;
+    padding: 4px;
+}
+
+.stat-label {
+    font-size: 10px;
+    font-weight: bold;
+    color: #555;
+}
+
+.stat-value {
+    font-family: var(--font-header);
+    font-size: 1.1rem;
+}
+
+.dossier-footer {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 10px;
+    color: #999;
+}
+
+/* --- FOOTER --- */
+.roster-footer {
+    background-color: var(--olive-dark);
+    color: var(--paper-base);
+    padding: 8px;
+    text-align: center;
+    font-size: 0.75rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.highlight-gold {
+    color: #fbbf24;
+    font-weight: bold;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .game-folder {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+    }
+    .theater-panel, .roster-panel {
+        width: 100%;
+        height: auto;
+    }
+    .theater-panel {
+        border-right: none;
+        border-bottom: 4px double var(--olive-dark);
+        min-height: 500px;
+    }
+    .roster-panel {
+        max-height: 500px;
+    }
+    .dossier-tooltip {
+        /* On mobile, tooltips are tricky. We'll position it differently or hide it */
+        right: 10px;
+        top: 10px;
+        left: 10px;
+        width: auto;
+    }
+}

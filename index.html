@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacific Theater 1941 - Field Report</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Main Game Folder/Container -->
+        <div class="game-folder">
+            
+            <!-- Background Noise Texture -->
+            <div class="texture-overlay"></div>
+
+            <!-- Left Panel: Theater of War -->
+            <main class="theater-panel">
+                
+                <!-- Stamp -->
+                <div class="stamp-top-secret">TOP SECRET</div>
+
+                <!-- Visual Scene -->
+                <div class="scene-container">
+                    <div class="vignette"></div>
+                    <img src="https://picsum.photos/seed/jungle/800/400" alt="Jungle Operations" class="scene-image">
+                    <div class="location-tag">
+                        LOC: <span id="location-text">Loading...</span> // <span id="date-text">Loading...</span>
+                    </div>
+                </div>
+
+                <!-- Narrative Log -->
+                <div id="narrative-log" class="narrative-log">
+                    <!-- Javascript will populate this -->
+                </div>
+
+                <!-- Tactical Controls -->
+                <div class="controls-area">
+                    <h3 class="controls-header">TACTICAL OPTIONS</h3>
+                    <div class="button-grid">
+                        <button class="tactical-btn" onclick="alert('Scouts deployed.')">A. Scout the perimeter</button>
+                        <button class="tactical-btn" onclick="alert('Camp established.')">B. Set up camp & tend to wounded</button>
+                        <button class="tactical-btn" onclick="alert('Radio silence broken.')">C. Check radio frequencies</button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Panel: Squad Roster -->
+            <aside class="roster-panel">
+                <div class="roster-header">
+                    <h2>SQUAD ROSTER</h2>
+                    <div class="roster-sub">
+                        <span>UNIT: FOX-2</span>
+                        <span>STATUS: ACTIVE</span>
+                    </div>
+                </div>
+
+                <!-- Roster List Container -->
+                <div id="squad-list" class="roster-list">
+                    <!-- Javascript will populate this -->
+                </div>
+
+                <div class="roster-footer">
+                    <span class="opacity-70">Total Unit Morale:</span> 
+                    <span class="highlight-gold">76%</span>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
